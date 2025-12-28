@@ -1,0 +1,1023 @@
+/* =====================
+   RESET & BASE
+===================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #2b2b2b, #0f0f0f);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  color: #fff;
+}
+
+/* =====================
+   APP
+===================== */
+.app {
+  width: 360px;
+  max-height: 85vh;
+  background: #1f1f1f;
+  border-radius: 22px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+}
+
+/* =====================
+   HEADER
+===================== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.header h1 {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* =====================
+   BUTTONS
+===================== */
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+}
+
+/* =====================
+   FORM
+===================== */
+#todo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+#todo-input,
+#todo-date {
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: none;
+  background: #2a2a2a;
+  color: #fff;
+  font-size: 14px;
+}
+
+#todo-input::placeholder {
+  color: #aaa;
+}
+
+#todo-form button {
+  padding: 15px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #6c6cff, #5a5aff);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* =====================
+   FILTERS (NET AKTİF)
+===================== */
+.filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.filters button {
+  flex: 1;
+  padding: 12px 0;
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: 500;
+
+  background: #2a2a2a;
+  color: #9a9a9a;
+  border: 1px solid #3a3a3a;
+
+  transition: all 0.25s ease;
+}
+
+/* hover */
+.filters button:not(.active):hover {
+  background: #333;
+  color: #fff;
+}
+
+/* 🔥 AKTİF OLAN FİLTRE */
+.filters button.active {
+  background: #6c6cff;
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 8px 24px rgba(108,108,255,0.45);
+  transform: translateY(-1px);
+}
+
+/* =====================
+   TODO LIST
+===================== */
+ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 6px;
+
+  /* Firefox */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(108,108,255,0.6) transparent;
+}
+
+/* =====================
+   MODERN SCROLLBAR
+===================== */
+ul::-webkit-scrollbar {
+  width: 6px;
+}
+
+ul::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+ul::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    rgba(108,108,255,0.9),
+    rgba(90,90,255,0.7)
+  );
+  border-radius: 10px;
+}
+
+ul::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(108,108,255,1),
+    rgba(90,90,255,0.9)
+  );
+}
+
+/* =====================
+   TODO ITEM (ESNEK YAPI)
+===================== */
+li {
+  display: grid;
+  /* Mobilde daha iyi sığması için kolonları optimize ettik */
+  grid-template-columns: auto auto 1fr auto; 
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #2a2a2a;
+  border-radius: 16px;
+  transition: transform 0.2s ease, background 0.2s ease;
+  
+  /* Sabit yükseklik yerine içeriğe göre esneme sağlar */
+  min-height: 60px; 
+  height: auto; 
+  overflow: visible; /* Metinlerin tam görünmesi için */
+}
+
+.todo-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  /* Uzun metinlerin barı taşırmaması için */
+  word-break: break-word; 
+  overflow: hidden;
+}
+
+.todo-text {
+  font-size: 15px; /* Okunabilirlik için hafif büyütüldü */
+  line-height: 1.4;
+  color: #fff;
+}
+
+.todo-date {
+  font-size: 12px;
+  color: #6c6cff; /* Tarihi daha belirgin yapmak için marka rengi */
+  font-weight: 600;
+  display: block;
+  margin-top: 2px;
+}
+
+/* Tamamlanan görevlerde tarih rengini de soluklaştır */
+li.completed .todo-date {
+  color: #666;
+}
+
+/* Sil butonu mobilde çok yer kaplamasın */
+.delete-btn {
+  color: #ff4d4d;
+  font-size: 13px;
+  background: none;
+  border: none;
+  font-weight: 600;
+  padding: 5px;
+}
+
+/* =====================
+   DELETE
+===================== */
+.delete-btn {
+  color: #ff4d4d;
+  font-size: 13px;
+  background: none;
+  border: none;
+}
+
+/* =====================
+   LIGHT MODE
+===================== */
+body.light {
+  background: radial-gradient(circle at top, #ffffff, #eaeaea);
+  color: #000;
+}
+
+body.light .app {
+  background: #fff;
+}
+
+body.light #todo-input,
+body.light #todo-date {
+  background: #f4f4f4;
+  color: #000;
+}
+
+body.light li {
+  background: #f4f4f4;
+}
+
+body.light li:hover {
+  background: #eaeaea;
+}
+
+body.light .filters button {
+  background: #e6e6e6;
+  color: #444;
+  border-color: #ccc;
+}
+
+body.light .filters button.active {
+  background: #6c6cff;
+  color: #fff;
+}
+
+body.light ul::-webkit-scrollbar-thumb {
+  background: rgba(108,108,255,0.6);
+}
+
+body.light ul::-webkit-scrollbar-thumb:hover {
+  background: rgba(108,108,255,0.85);
+}
+/* Dil butonunu kutu içine alma */
+#lang-toggle {
+  background: rgba(255, 255, 255, 0.05); /* Çok hafif transparan beyaz */
+  border: 1px solid rgba(255, 255, 255, 0.1); /* İnce bir çerçeve */
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 35px;
+}
+
+/* Üzerine gelince renklensin */
+#lang-toggle:hover {
+  background: rgba(108, 108, 255, 0.2);
+  border-color: #6c6cff;
+  color: #6c6cff;
+}
+
+/* Header içindeki boşluğu düzenle */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+/* Aydınlık modda dil butonunun görünürlüğü */
+body.light #lang-toggle {
+  color: #333; /* Koyu metin rengi */
+  background: rgba(0, 0, 0, 0.05); /* Çok hafif koyu arka plan */
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+body.light #lang-toggle:hover {
+  background: rgba(108, 108, 255, 0.1);
+  color: #6c6cff;
+  border-color: #6c6cff;
+}
+
+/* Karanlık Modda Takvim Simgesini Beyaz Yapma */
+#todo-date::-webkit-calendar-picker-indicator {
+    filter: invert(1); /* Siyah simgeyi beyaza çevirir */
+    cursor: pointer;
+}
+
+/* Aydınlık Modda Takvim Simgesini Tekrar Siyah Yapma */
+body.light #todo-date::-webkit-calendar-picker-indicator {
+    filter: invert(0); /* Simgeyi orijinal siyah rengine döndürür */
+}
+/* Swipe Action Hazırlığı */
+#todo-list li {
+  position: relative;
+  overflow: hidden; /* Dışarı taşan içeriği gizle */
+  transition: transform 0.2s ease-out;
+  touch-action: pan-y; /* Sadece dikey kaydırmayı tarayıcıya bırak, yatayı biz yöneteceğiz */
+}
+
+/* Kaydırma sırasında arka plandaki renkler */
+.swipe-delete { background-color: #ff4d4d !important; }
+.swipe-complete { background-color: #4caf50 !important; }
+
+/* Mobilde drag-handle yerine daha geniş bir alan gerekebilir, 
+   mevcut drag-handle'ı mobilde gizleyip swipe'a odaklanabiliriz */
+@media (max-width: 600px) {
+  .drag-handle {
+    display: none; 
+  }
+  li {
+    grid-template-columns: 30px 1fr auto; /* Kolonları mobilde sadeleştiriyoruz */
+  }
+}
+/* Splash Screen Tasarımı */
+#splash-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #1f1f1f; /* Koyu tema renginle uyumlu */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.splash-content {
+  text-align: center;
+}
+
+.splash-logo {
+  font-size: 60px;
+  margin-bottom: 20px;
+  animation: pulse 2s infinite;
+}
+
+#splash-screen h1 {
+  color: #fff;
+  font-size: 24px;
+  letter-spacing: 2px;
+  margin-bottom: 30px;
+}
+
+/* Yükleme Çarkı */
+.loader {
+  width: 40px;
+  height: 40px;
+  border: 4px solid rgba(108, 108, 255, 0.1);
+  border-left-color: #6c6cff;
+  border-radius: 50%;
+  margin: 0 auto;
+  animation: spin 1s linear infinite;
+}
+
+/* Animasyonlar */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* Splash ekranını gizlemek için class */
+.splash-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+#todo-input {
+  width: 100%;
+  padding-right: 45px; /* Mikrofon butonu için yer aç */
+}
+
+.voice-btn {
+  position: absolute;
+  right: 10px;
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 5px;
+  transition: all 0.3s ease;
+}
+
+/* Dinleme yaparken mikrofonun yanıp sönmesi */
+.voice-btn.listening {
+  color: #ff4d4d;
+  text-shadow: 0 0 10px rgba(255, 77, 77, 0.5);
+  animation: pulse-mic 1.5s infinite;
+}
+
+@keyframes pulse-mic {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* =====================
+   EKLEMELER (HEADER MİKROFON & MODERNİZE)
+===================== */
+
+/* Mikrofon butonunu sağ üstteki header-actions ile uyumlu hale getir */
+.voice-btn {
+  position: static; /* Form içindeki mutlak konumlandırmayı iptal et */
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 35px;
+  height: 33px; /* Dil butonuyla benzer yükseklik */
+  transition: all 0.2s ease;
+}
+
+.voice-btn:hover {
+  background: rgba(108, 108, 255, 0.2);
+  border-color: #6c6cff;
+  color: #6c6cff;
+}
+
+/* Dinleme modunda butonu belirginleştir */
+.voice-btn.listening {
+  background: #ff4d4d !important;
+  color: white !important;
+  border-color: transparent;
+  animation: pulse-mic 1.5s infinite;
+}
+
+/* Aydınlık mod uyumu */
+body.light .voice-btn {
+  color: #333;
+  background: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+body.light .voice-btn:hover {
+  color: #6c6cff;
+  background: rgba(108, 108, 255, 0.1);
+}
+
+/* Header alanındaki butonların hizasını garantile */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Form içindeki input-group fazlalığını temizle (Görseli bozmaması için) */
+.input-group {
+  width: 100%;
+}
+/* =====================================================
+   MİKROFON KONUM GÜNCELLEMESİ (INPUT İÇİNE TAŞIMA)
+   Mevcut 518 satıra dokunmadan en alta ekleyin.
+===================================================== */
+
+/* 1. Header'daki eski mikrofon görünümünü pasifize et (Hizalamayı bozmaz) */
+.header-actions .voice-btn {
+  display: none !important;
+}
+
+/* 2. Input kutusunu mikrofon için hazırla */
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+/* Metnin mikrofonun altına girmesini engelle */
+#todo-input {
+  padding-right: 45px !important;
+  width: 100% !important;
+}
+
+/* 3. Mikrofonu input'un sağ iç kısmına sabitle */
+#todo-form .voice-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none !important;
+  border: none !important;
+  color: #6c6cff; /* Senin marka rengin */
+  font-size: 18px;
+  cursor: pointer;
+  z-index: 10;
+  display: flex !important;
+  padding: 0;
+  margin: 0;
+}
+
+/* 4. Dinleme efekti (Mevcut animasyonunu destekler) */
+#todo-form .voice-btn.listening {
+  color: #ff4d4d !important;
+  text-shadow: 0 0 10px rgba(255, 77, 77, 0.4);
+}
+
+/* 5. Light Mode Uyumu */
+body.light #todo-form .voice-btn {
+  color: #6c6cff;
+}
+
+/* 6. Form altındaki diğer elemanların (date, button) düzenini koru */
+#todo-form {
+  gap: 14px;
+}
+
+/* =====================================================
+   MOBİL TARİH VE FİLTRE DÜZENLEMELERİ
+===================================================== */
+
+/* 1. Mobilde tarih yazısının görünmemesini engelle */
+input[type="date"] {
+  position: relative;
+  min-height: 45px; /* Tıklama alanı için */
+}
+
+/* iOS ve bazı Android cihazlarda placeholder gibi görünmesi için */
+input[type="date"]::before {
+  content: attr(placeholder);
+  width: 100%;
+  color: #aaa;
+}
+
+/* Tarih seçildiğinde placeholder'ı gizle */
+input[type="date"]:focus::before,
+input[type="date"]:valid::before {
+  display: none;
+}
+
+/* 2. Filtre butonlarına tıklandığında çıkan o kısa süreli efekti (outline) kaldır */
+.filters button, 
+#main-add-btn,
+#lang-toggle,
+#theme-toggle,
+.voice-btn {
+  -webkit-tap-highlight-color: transparent; /* Mobil dokunuş gölgesini siler */
+  outline: none !important; /* Odaklanma çerçevesini siler */
+  box-shadow: none; /* Eğer aktiflik dışında bir gölge varsa siler */
+}
+
+/* Sadece aktif olan butonun kendi özel gölgesini korumasını sağlayalım */
+.filters button.active {
+  box-shadow: 0 8px 24px rgba(108, 108, 255, 0.45) !important;
+}
+
+/* 3. Mobilde tarih seçicinin içindeki takvim ikonunu sağa sabitle */
+#todo-date::-webkit-calendar-picker-indicator {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0;
+}
+
+/* =====================================================
+   GÖREV OKUNABİLİRLİK GÜNCELLEMESİ (NETLEŞTİRME)
+===================================================== */
+
+/* 1. Koyu Modda Görev Kartları ve Metinler */
+li {
+    background: #2d2d2d !important; /* Biraz daha açık bir gri */
+    border: 1px solid #3d3d3d !important; /* Hafif bir çerçeve derinlik katar */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+}
+
+.todo-text {
+    color: #ffffff !important; /* Tam beyaz yaparak netliği artır */
+    font-weight: 500 !important;
+    font-size: 16px !important;
+}
+
+/* 2. Aydınlık Modda Görev Kartları ve Metinler */
+body.light li {
+    background: #ffffff !important;
+    border: 1px solid #e0e0e0 !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05) !important;
+}
+
+body.light .todo-text {
+    color: #1a1a1a !important; /* Çok daha koyu siyah/gri */
+    font-weight: 500 !important;
+}
+
+/* 3. Tamamlanan Görevlerin "Siliklik" Seviyesini Düzenle */
+/* Tamamen silik yapmak yerine metnin rengini marka rengine yakın bir tona çekelim */
+li.completed {
+    opacity: 0.7 !important; /* Çok fazla şeffaf olmasın */
+}
+
+li.completed .todo-text {
+    text-decoration: line-through !important;
+    color: #888 !important; /* Okunabilir bir gri */
+}
+
+/* 4. Tarih Yazısını Daha Belirgin Yap */
+.todo-date {
+    color: #8c8cff !important; /* Biraz daha parlak bir marka rengi */
+    font-weight: 600 !important;
+    opacity: 1 !important;
+}
+
+/* =====================================================
+   ANDROID CHROME TARİH ALANI KESİN ÇÖZÜMÜ
+   (Mevcut kodu bozmadan en alta ekleyin)
+===================================================== */
+
+/* 1. Tarayıcı varsayılanlarını temizle ve standart mülkleri ekle */
+input[type="date"] {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none; /* Standart mülk uyumluluk için */
+    display: flex !important;
+    align-items: center !important;
+    color: #ffffff !important;
+    background-color: #2a2a2a !important;
+    min-height: 50px !important;
+}
+
+/* 2. Chrome Shadow DOM içindeki gizli metinleri zorla beyaza boya */
+input[type="date"]::-webkit-datetime-edit,
+input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+input[type="date"]::-webkit-datetime-edit-month-field,
+input[type="date"]::-webkit-datetime-edit-day-field,
+input[type="date"]::-webkit-datetime-edit-year-field,
+input[type="date"]::-webkit-datetime-edit-text {
+    color: #ffffff !important;
+    opacity: 1 !important;
+    display: inline-block !important;
+}
+
+/* 3. Placeholder metnini (gg.aa.yyyy) hizala ve görünür yap */
+input[type="date"]::before {
+    content: attr(placeholder);
+    color: #aaa !important;
+    margin-right: 0.5em;
+    display: block;
+}
+
+/* 4. Takvim ikonunu sağa sabitle ve rengini ayarla */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    position: absolute !important;
+    right: 12px !important;
+    display: block !important;
+    opacity: 1 !important;
+    filter: invert(1); /* Karanlık modda beyaz ikon */
+    width: 20px;
+    height: 20px;
+}
+
+/* 5. Aydınlık Mod (Light Mode) Uyumluluğu */
+body.light input[type="date"],
+body.light input[type="date"]::-webkit-datetime-edit,
+body.light input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+body.light input[type="date"]::-webkit-datetime-edit-month-field,
+body.light input[type="date"]::-webkit-datetime-edit-day-field,
+body.light input[type="date"]::-webkit-datetime-edit-year-field,
+body.light input[type="date"]::-webkit-datetime-edit-text {
+    color: #000000 !important;
+}
+
+body.light input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0); /* Aydınlık modda siyah ikon */
+}
+
+/* 6. Gereksiz tıklama çerçevesini (focus outline) temizle */
+input[type="date"]:focus {
+    outline: none !important;
+    border: 1px solid #6c6cff !important;
+}
+/* =====================================================
+   MOBİL TARİH ALANI HİZALAMA VE İKON FİX
+===================================================== */
+
+#todo-date {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important; /* Metin sola, ikon sağa */
+    position: relative !important;
+    width: 100% !important; /* Diğer bloklarla aynı genişlik */
+    min-height: 50px !important;
+    padding: 14px 16px !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    color: transparent !important; /* Şeffaf yaparak Android'in o boş metnini gizle */
+}
+
+/* Takvim İkonunu Zorla Göster ve Sağa Sabitle */
+#todo-date::-webkit-calendar-picker-indicator {
+    display: block !important;
+    opacity: 1 !important;
+    filter: invert(1); /* Karanlık modda beyaz ikon */
+    cursor: pointer;
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    background: transparent;
+}
+
+/* Kutu boşken içinde takvim ikonu olduğunu belli eden bir ipucu metni (isteğe bağlı) */
+#todo-date::after {
+    content: "Tarih Seçin"; /* Takvim ikonunun yanında duracak metin */
+    color: #888;
+    font-size: 14px;
+    pointer-events: none;
+}
+
+/* Aydınlık modda ikonu siyah yap */
+body.light #todo-date::-webkit-calendar-picker-indicator {
+    filter: invert(0);
+}
+
+body.light #todo-date::after {
+    color: #444;
+}
+/* =====================================================
+   FINAL TARİH BLOĞU DÜZENLEME (KESİN ÇÖZÜM)
+   Bu kodu dosyanın en sonuna ekleyin.
+===================================================== */
+
+/* 1. Tarih satırı ve kutusunun ana yapısı */
+.date-row {
+    width: 100%;
+    margin-top: 5px;
+}
+
+#todo-date {
+    width: 100% !important;
+    /* İç boşlukları Add a task ile eşitle (14px üst-alt, 20px sol) */
+    padding: 14px 20px !important; 
+    border-radius: 16px !important;
+    background: #333333 !important; /* Belirgin gri */
+    border: 1px solid #444444 !important;
+    color: #ffffff !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    cursor: pointer;
+    text-align: left !important;
+    -webkit-appearance: none;
+    appearance: none;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* 2. Android Chrome Metin Alanı (Shadow DOM) Fix */
+/* gg.aa.yyyy yazısının sola çok yapışmasını önlemek için */
+#todo-date::-webkit-datetime-edit {
+    padding-left: 5px !important;
+    color: #ffffff !important;
+    display: inline-block !important;
+}
+
+/* 3. Placeholder (gg.aa.yyyy) rengi ve konumu */
+#todo-date::placeholder {
+    color: #bbbbbb !important;
+    opacity: 1 !important;
+}
+
+/* 4. Takvim İkonunu Sağa Sabitle */
+#todo-date::-webkit-calendar-picker-indicator {
+    position: absolute !important;
+    right: 15px !important;
+    filter: invert(1) brightness(0.9) !important;
+    cursor: pointer !important;
+    width: 20px;
+    height: 20px;
+}
+
+/* 5. Aydınlık Mod Uyumu */
+body.light #todo-date {
+    background: #f0f0f0 !important;
+    border-color: #dddddd !important;
+    color: #000000 !important;
+}
+
+body.light #todo-date::-webkit-datetime-edit {
+    color: #000000 !important;
+}
+
+body.light #todo-date::-webkit-calendar-picker-indicator {
+    filter: invert(0) !important;
+}
+/* =====================================================
+   TARİH BLOĞU GÖRÜNÜRLÜK VE KONTRAST İYİLEŞTİRMESİ
+===================================================== */
+
+.date-row {
+    width: 100%;
+    margin-top: 5px; /* Görev kutusuyla arasındaki mesafe */
+}
+
+#todo-date {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 16px;
+    /* Arka planı biraz daha açık bir gri yaparak kontrastı artırıyoruz */
+    background: #333333 !important; 
+    /* Kenarlık ekleyerek alanı belirginleştiriyoruz */
+    border: 1px solid #444444 !important;
+    color: #ffffff !important; /* Yazı rengini tam beyaz yapıyoruz */
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: left;
+}
+
+/* Üzerine gelince veya tıklandığında marka rengiyle vurgula */
+#todo-date:focus {
+    border-color: #6c6cff !important;
+    background: #3a3a3a !important;
+    box-shadow: 0 0 0 2px rgba(108, 108, 255, 0.2);
+    outline: none;
+}
+
+/* Placeholder (gg.aa.yyyy) rengini daha okunabilir yap */
+#todo-date::placeholder {
+    color: #bbbbbb !important;
+    opacity: 1;
+}
+
+/* Takvim ikonunu (varsa) belirginleştir */
+#todo-date::-webkit-calendar-picker-indicator {
+    filter: invert(1) brightness(0.9); /* Siyah simgeyi beyaza yakın griye çevirir */
+    cursor: pointer;
+    padding: 5px;
+}
+
+/* Aydınlık modda eski haline sadık kal ama netliği koru */
+body.light #todo-date {
+    background: #f0f0f0 !important;
+    border-color: #dddddd !important;
+    color: #000000 !important;
+} 
+
+/* =====================================================
+   SÜRÜKLE-BIRAK (SORTABLE) EKLEMELERİ
+===================================================== */
+
+/* Sürükleme Tutamacı (3 Çizgi) Stili */
+.drag-handle {
+    cursor: grab;
+    color: #666;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    user-select: none;
+    padding-right: 5px;
+}
+
+/* Sürükleme başladığında el simgesi */
+.drag-handle:active {
+    cursor: grabbing;
+}
+
+/* Sürüklenen öğenin arkada kalan gölgesi */
+.sortable-ghost {
+    opacity: 0.3;
+    background: #6c6cff !important;
+    border: 2px dashed #6c6cff !important;
+}
+
+/* Seçilen ve hareket ettirilen öğe */
+.sortable-chosen {
+    background: #333 !important;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+}
+
+/* Liste öğesi yapısını yatay hizaya zorla */
+li {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+}
+
+/* Metin alanının butonları sağa itmesini sağla */
+.todo-content {
+    flex: 1 !important;
+}
+
+/* =====================================================
+   GÖREV GEÇİŞ ANİMASYONLARI
+===================================================== */
+
+/* Yeni görev eklendiğinde */
+@keyframes taskIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Görev silindiğinde veya tamamlandığında */
+@keyframes taskOut {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+}
+
+#todo-list li {
+    animation: taskIn 0.4s ease forwards;
+    opacity: 0;
+}
+
+@keyframes taskIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Sürüklenen öğe seçildiğinde (basılı tutarken) */
+.sortable-chosen {
+    background: #3a3a3a !important;
+    transform: scale(1.02); /* Hafif büyüme efekti */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4) !important;
+    z-index: 100;
+}
+
+/* Mobilde basılı tutarken metnin seçilmesini engelle */
+li {
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: decoration; /* Tarayıcı kaydırmasını Sortable'a bırakır */
+}
+
+/* Sürükleme anında asıl öğeyi yarı şeffaf yap */
+li.dragging {
+    opacity: 0.5;
+    background: #444 !important;
+}
+
+/* 3 Çizgi tutamacını belirginleştir */
+.drag-handle {
+    cursor: grab;
+    padding: 10px;
+    touch-action: none; /* Mobilde tarayıcı kaydırmasını engeller */
+}
+
+.drag-handle:active {
+    cursor: grabbing;
+}
+

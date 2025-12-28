@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>What To Do</title>
+  
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1f1f1f" />
+  
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="What To Do" />
+  <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+
+  <meta name="mobile-web-app-capable" content="yes">
+</head>
+<body>
+
+  <div id="splash-screen">
+    <div class="splash-content">
+      <div class="splash-logo">📝</div>
+      <h1>What To Do</h1>
+      <div class="loader"></div>
+    </div>
+  </div>
+
+  <div class="app">
+    <header class="header">
+      <h1 id="app-title">What To Do</h1>
+      <div class="header-actions">
+        <button id="lang-toggle" class="lang-btn">EN</button>
+        <button id="theme-toggle">🌙</button>
+      </div>
+    </header>
+
+    <form id="todo-form">
+      <div class="input-wrapper">
+        <input id="todo-input" type="text" placeholder="Add a task..." autocomplete="off" />
+        <button type="button" id="voice-btn" class="voice-btn">🎤</button>
+      </div>
+      
+      <div class="date-row">
+        <input 
+          id="todo-date" 
+          type="text" 
+          placeholder="📅 Tarih Seçin (gg.aa.yyyy)" 
+          onfocus="(this.type='date')" 
+          onblur="if(!this.value) this.type='text'"
+        />
+      </div>
+
+      <button type="submit" id="main-add-btn">Add</button>
+    </form>
+
+    <div class="filters">
+      <button data-filter="all" class="active">All</button>
+      <button data-filter="active">Active</button>
+      <button data-filter="completed">Completed</button>
+    </div>
+
+    <ul id="todo-list"></ul>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="app.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
